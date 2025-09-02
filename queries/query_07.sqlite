@@ -1,0 +1,11 @@
+SELECT 
+  s.fullname AS student_name,
+  g.name AS group_name,
+  sub.name AS subject_name,
+  gr.grade
+FROM grades gr
+JOIN students s ON gr.student_id = s.id
+JOIN groups g ON s.group_id = g.id
+JOIN subjects sub ON gr.subject_id = sub.id
+WHERE g.id = 1      --  ID групи
+  AND sub.id = 2;   --  ID предмета

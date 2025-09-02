@@ -1,0 +1,10 @@
+SELECT 
+  t.fullname AS teacher_name,
+  sub.name AS subject_name,
+  ROUND(AVG(gr.grade), 2) AS average_grade
+FROM grades gr
+JOIN subjects sub ON gr.subject_id = sub.id
+JOIN teachers t ON sub.teacher_id = t.id
+WHERE t.id = 1      -- ID викладача
+GROUP BY sub.id, t.id
+ORDER BY average_grade DESC;
